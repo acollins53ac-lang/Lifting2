@@ -38,7 +38,8 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overscroll-behavior-y:none}
+html{height:100%}
+body{min-height:100%;overscroll-behavior-y:none}
 body{
   background:var(--bg);color:var(--txt);font-family:var(--font);
   font-size:16px;line-height:1.45;
@@ -46,7 +47,7 @@ body{
   padding-bottom:calc(var(--nav-h) + var(--safe-bot));
 }
 /* lift the page so the floating rest timer never covers the action buttons */
-body.timer-on{padding-bottom:calc(var(--nav-h) + var(--safe-bot) + 76px)}
+body.timer-on{padding-bottom:calc(var(--nav-h) + var(--safe-bot) + 108px)}
 input,button,select,textarea{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;outline:none}
 button{cursor:pointer}
 ::-webkit-scrollbar{display:none}
@@ -877,7 +878,11 @@ function renderExList(w){
     <div class="top">
       <div><div class="eyebrow">${esc(w.info.deload?'Deload':'Week '+w.info.weekInBlock+' · '+w.info.wave.label)}</div>
       <h1>${esc(w.name)}</h1></div>
-      <button class="btn xs ghost" data-a="discard">Discard</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn xs ghost" data-a="discard">Discard</button>
+        <button class="btn xs" data-a="finish"
+          style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">Finish</button>
+      </div>
     </div>
     <div class="card" style="padding:14px 16px">
       <div class="card-h" style="margin:0"><h2>${done} of ${w.exercises.length} complete</h2>
@@ -909,7 +914,11 @@ function renderExLog(w,i){
   el('t-body').innerHTML=`
     <div class="top">
       <div><div class="eyebrow">${esc(e.tag)}</div><h1 style="font-size:24px">${esc(e.name)}</h1></div>
-      <button class="btn xs ghost" data-a="back-list">Back</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn xs ghost" data-a="back-list">Back</button>
+        <button class="btn xs" data-a="finish"
+          style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">Finish</button>
+      </div>
     </div>
     <div class="target">
       <div class="big">${e.sets} × ${e.lo}–${e.hi}${e.uni?' per side':''} · ${e.rest}s rest</div>
